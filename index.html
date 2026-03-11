@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(to bottom,#0b3d91,#1e5bd8);
+}
+
+.card{
+background:#e6f0ff;
+padding:40px;
+border-radius:12px;
+text-align:center;
+width:320px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1{
+margin-bottom:10px;
+color:#0b3d91;
+}
+
+h2{
+color:#0b3d91;
+}
+
+p{
+margin-bottom:20px;
+color:#333;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #bbb;
+text-align:center;
+font-size:15px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+background:#1e5bd8;
+color:white;
+transition:0.3s;
+width:90px;
+}
+
+.botoes{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+}
+
+img{
+width:180px;
+max-width:100%;
+object-fit:cover
+border-radius:10px;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+
+<div id="inicio" class="card">
+
+<h1>CONVITE EXCLUSIVO</h1>
+
+<p>Digite seu nome para verificar disponibilidade</p>
+
+<input id="nome" placeholder="Digite seu nome">
+
+<button onclick="verificar()">Verificar</button>
+
+<p id="erro"></p>
+
+</div>
+
+
+<!-- TELA DO CONVITE -->
+
+<div id="pergunta" class="card" style="display:none;">
+
+<h2>Convite</h2>
+
+<p>
+Venho por meio deste site convidar-te,
+de maneira oficial, a voltar
+para o seu bagulho.
+</p>
+
+<p><b>Aceita voltar para mim?</b></p>
+
+<div class="botoes">
+<button id="sim" onclick="aceitou()">Sim</button>
+<button onclick="aumentar()">Não</button>
+</div>
+
+</div>
+
+
+<!-- TELA FINAL -->
+
+<div id="final" class="card" style="display:none;">
+
+<h2>é isso.</h2>
+<h2>
+tamo aí pcr tmj te amo</h2>
+
+<img src="xama.jpeg">
+
+</div>
+
+
+<script>
+
+function verificar(){
+
+let nome=document.getElementById("nome").value.toLowerCase().trim();
+
+let permitidos=[
+"faby",
+"fabya",
+"fabya rangel",
+"fabya reis",
+"fabya reis rangel"
+];
+
+if(permitidos.includes(nome)){
+
+document.getElementById("inicio").style.display="none";
+document.getElementById("pergunta").style.display="block";
+
+}else{
+
+document.getElementById("erro").innerText="Convite não disponível.";
+
+}
+
+}
+
+let escala=1;
+
+function aumentar(){
+
+escala+=0.3;
+
+document.getElementById("sim").style.transform="scale("+escala+")";
+
+}
+
+function aceitou(){
+
+document.getElementById("pergunta").style.display="none";
+document.getElementById("final").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
